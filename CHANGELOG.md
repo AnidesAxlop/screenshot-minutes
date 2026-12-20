@@ -3,6 +3,12 @@
 All notable changes to this project. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- GitHub Actions workflow: pushing a `vX.Y.Z` tag builds the EXE and attaches it to the GitHub release.
+- README: Download section with a link to the latest release.
+
 ## [0.5.0] - 2026-12-20
 
 ### Added

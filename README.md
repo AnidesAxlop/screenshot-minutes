@@ -6,12 +6,19 @@ external screenshot tools.
 
 Version: see [CHANGELOG.md](CHANGELOG.md) (SemVer).
 
+## Download
+
+The ready-to-run **ScreenshotMinutes.exe** is on the [Releases page](https://github.com/AnidesAxlop/screenshot-minutes/releases/latest).
+No installation is needed: put the EXE in any folder and run it. On first start it creates `config.toml`
+next to itself with default settings (screenshots go to `%USERPROFILE%\Pictures\Screenshot Minutes`).
+
 ## Structure
 
 ```
 README.md, CHANGELOG.md
 deploy.py                  build and deploy to the production folder
 deploy.toml.example        template for the local deploy.toml (deploy.toml itself is not in the repository)
+.github\workflows\release.yml  builds the EXE and attaches it to the GitHub release when a vX.Y.Z tag is pushed
 app\
   ScreenshotMinutes.pyw    app entry point (Python)
   config.toml              configuration

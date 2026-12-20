@@ -1,0 +1,40 @@
+# Builds ScreenshotMinutes.exe on GitHub and attaches it to the release when a version tag is pushed.
+# Usage: git tag -a vX.Y.Z -m "..." && git push --follow-tags
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write  # create the release and upload the EXE
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"  # deploy.py prints non-ASCII text
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check that the tag matches __version__
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path app/screenshot_minutes/__init__.py -Pattern '__version__ = "(.+)"').Matches[0].Groups[1].Value
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            Write-Error "Tag ${{ github.ref_name }} does not match __version__ $version"
+            exit 1
+          }
+
+      - name: Build the EXE
+        run: python deploy.py --build-only --force-build --no-pause
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: app/dist/ScreenshotMinutes.exe
+          generate_release_notes: true

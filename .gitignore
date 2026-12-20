@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# EXE build (PyInstaller) - reproducible with deploy.py
+app/build/
+app/dist/
+*.spec
+
+# Logs and working files
+*.log
+*.bak
+*.part
+.tmp/
+
+# Local tool settings
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Local deployment settings (template: deploy.toml.example)
+deploy.toml
+
+# Local source material
+assets/

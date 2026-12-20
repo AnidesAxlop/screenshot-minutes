@@ -1,0 +1,117 @@
+# English texts of Screenshot Minutes (also the fallback for missing translations).
+# Placeholders in braces, e.g. {count}, are filled in by the app - keep them unchanged.
+
+[capture]
+all_screens = "all screens"
+active_monitor = "active monitor"
+active_window = "active window"
+
+[status]
+paused = "Paused"
+paused_until = "Paused until {time}"
+main_disabled = "Main session disabled"
+active = "Active: every {interval}"
+custom_count = "Additional sessions: {count}"
+
+[menu]
+resume = "Resume"
+pause = "Pause"
+pause_for = "Pause for…"
+pause_15m = "15 minutes"
+pause_30m = "30 minutes"
+pause_1h = "1 hour"
+pause_2h = "2 hours"
+new_custom = "New additional session…"
+stop_custom = "Stop: {scope}, every {interval} s, until {end}"
+open_main_folder = "Open screenshot folder"
+open_custom_folder = "Open additional sessions folder"
+edit_config = "Edit configuration"
+reload_config = "Reload configuration"
+quit = "Quit"
+
+[notify]
+custom_started = "Additional session started: every {interval} s for {duration} min ({scope})"
+custom_stopped = "Additional session stopped. Screenshots saved: {count}"
+custom_finished = "Additional session finished. Screenshots saved: {count}"
+config_reloaded = "Configuration reloaded. Running additional sessions keep their old settings."
+
+[dialog]
+title = "New additional session"
+interval = "Interval between screenshots (seconds):"
+duration = "Recording time (minutes):"
+description = "Description (optional):"
+scope = "Capture scope:"
+save_to = "Saving to: {path}"
+start = "Start"
+cancel = "Cancel"
+info = "Screenshots: {count}, ends at about {end}"
+invalid_numbers = "Enter valid numbers."
+interval_too_short = "The interval must be at least 0.5 s."
+duration_not_positive = "The recording time must be greater than zero."
+
+[message]
+already_running = "{app} is already running - the icon is in the system tray."
+cannot_open = "Cannot open:\n{path}\n\n{error}"
+check_folder_opener = "Check folder_opener in config.toml."
+config_not_loaded = "The configuration was NOT loaded:\n\n{error}"
+config_error = "Configuration error:\n\n{error}"
+quit_confirm = "Additional sessions in progress: {count}. Quit anyway?"
+log_unwritable = "Cannot write the log {path}:\n{error}"
+continue_without_log = "The app keeps running, but without this log."
+
+[session_log]
+start = "start - interval: {interval} s, count: {count}, duration: {duration} min, scope: {scope}"
+stopped = "stopped - saved: {count}"
+finished = "finished - saved: {count}"
+
+[lock]
+screensaver = "screen saver"
+session_locked = "session locked"
+logonui = "sign-in/lock screen (logonui.exe)"
+other_desktop = "another input desktop (UAC/sign-in)"
+
+[config]
+syntax = "Syntax error in {file}: {error}"
+unknown_key = "[{section}] unknown key: {key}"
+not_section = "[{section}] should be a section"
+not_bool = "[{section}] {key} should be true/false"
+not_number = "[{section}] {key} should be a number"
+not_text = "[{section}] {key} should be text"
+format = "[{section}] format must be one of: {options}"
+scale = "[{section}] scale out of range 0.05-4"
+colors = "[{section}] colors must be 0-256"
+jpeg_quality = "[{section}] jpeg_quality must be 1-100"
+png_compress_level = "[{section}] png_compress_level must be 0-9"
+capture = "[{section}] capture must be one of: {options}"
+interval = "[main] interval_seconds must be >= 1"
+hq_every = "[main] hq_every must be >= 1"
+language = "[general] language must be empty or one of: {options}"
+
+[log]
+started = "{app} {version} started, configuration: {path}, language: {language}"
+ui_error = "Error in the user interface"
+menu_action_error = "Menu action error"
+pause_timed_end = "Timed pause ended - resumed"
+paused_for = "Paused for {minutes} min"
+paused = "Paused until resumed"
+resumed = "Resumed"
+main_disabled = "Main session disabled in the configuration"
+session_log_failed = "Could not write the session log"
+notify_failed = "Notification failed"
+open_folder_cmd = "Opening folder with: {cmd}"
+open_failed = "Cannot open {path}: {error}"
+config_not_loaded = "Configuration NOT loaded: {error}"
+config_reloaded = "Configuration reloaded"
+config_error_startup = "Configuration error at startup: {error}"
+unhandled = "Unhandled error"
+unhandled_thread = "Unhandled error in thread {thread}"
+critical = "Critical application error"
+session_start = "Session {name} started (every {interval} s, duration: {duration})"
+session_unlimited = "unlimited"
+session_end = "Session {name} ended: saved {count}, skipped {skipped}, errors {errors}"
+session_paused_lock = "{name}: captures paused - {reason}"
+session_resumed_lock = "{name}: screen unlocked - resuming captures"
+saved = "{name}: saved {path}"
+capture_error = "{name}: capture error"
+hook_error = "Error in a post-save hook"
+finished_hook_error = "Error in on_finished"

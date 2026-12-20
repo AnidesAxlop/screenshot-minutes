@@ -1,0 +1,5 @@
+# Template for deploy.py settings. Copy it to deploy.toml (that file is kept out of the repository)
+# and set your own production folder.
+# Production folder that receives ScreenshotMinutes.exe (and config.toml, if it is missing there).
+# Example: target = 'C:\Programs\Screenshot Minutes'
+target = ''

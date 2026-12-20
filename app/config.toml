@@ -1,0 +1,97 @@
+# ============================================================
+#  Screenshot Minutes - configuration
+#  Apply changes from the tray menu: "Reload configuration" ("Wczytaj konfigurację ponownie").
+#  Write paths in single quotes ('...'), so backslashes
+#  do not need to be doubled.
+# ============================================================
+
+[general]
+# Interface language: 'en' (English), 'pl' (Polski).
+# Empty = the Windows display language (English if there is no dictionary for it).
+language = ''
+# Skip screenshots while the screen is locked or the screen saver is running.
+skip_when_locked = true
+# Show tray notifications when an additional session starts/ends.
+notifications = true
+# App log file (relative to the app folder, or an absolute path).
+log_file = 'screenshot_minutes.log'
+# Separate file with errors and warnings only - created only on the first error.
+error_log = 'error.log'
+# Program for the "open screenshot folder" / "open additional sessions folder" menu items.
+# Empty = Windows Explorer. {path} is replaced with the folder path
+# (without {path} the path is appended at the end, in quotes).
+# Total Commander (new tab in the left panel, in the already open window):
+# folder_opener = '"C:\Program Files\totalcmd\TOTALCMD64.EXE" /O /T /L="{path}"'
+folder_opener = ''
+
+# ------------------------------------------------------------
+#  Main session - runs from app startup
+# ------------------------------------------------------------
+[main]
+enabled = true
+# Screenshot folder. Environment variables can be used, e.g. %USERPROFILE%.
+root = '%USERPROFILE%\Pictures\Screenshot Minutes'
+# Interval between screenshots in seconds.
+interval_seconds = 60
+# Which screenshots are full quality.
+# 1 = all full quality; 3 = every third full, the others "lq".
+hq_every = 1
+# What to capture: "active_monitor" - the monitor with the active window,
+# "active_window" - just the active window, "all_screens" - all screens.
+capture = 'active_monitor'
+# Subfolder and file name (strftime codes: %Y year, %m month, %d day,
+# %H hour, %M minute, %S second). The extension is added automatically.
+folder_pattern = '%Y%m\%Y%m%d'
+file_pattern = '%Y%m%d_%H%M_%S'
+
+# Format and quality of full-quality screenshots (no processing).
+[main.hq]
+format = 'png'          # 'png' or 'jpg'
+scale = 1.0             # 1.0 = original size
+colors = 0              # 0 = full colour; e.g. 16 = 16-colour palette (4 bpp)
+suffix = ''
+jpeg_quality = 85       # jpg only
+png_compress_level = 6  # 0-9, higher = smaller file, more CPU
+
+# "lq" screenshots (scaled down, with a limited colour palette).
+# Used only when hq_every > 1.
+[main.lq]
+format = 'png'
+scale = 0.8
+colors = 16
+suffix = ' lq'
+jpeg_quality = 70
+png_compress_level = 6
+
+# ------------------------------------------------------------
+#  Additional sessions
+#  Started from the tray menu; several can run at once.
+# ------------------------------------------------------------
+[custom]
+root = '%USERPROFILE%\Pictures\Screenshot Minutes\Custom'
+# Default scope in the session start dialog (can be changed for each session):
+# "all_screens" - all screens, "active_monitor" - active monitor, "active_window" - active window.
+capture = 'all_screens'
+# Values suggested in the session start dialog.
+default_interval_seconds = 5
+default_duration_minutes = 120
+# {description} is replaced with " description" (with a leading space) or nothing.
+folder_pattern = '%Y%m\%Y%m%d{description}'
+file_pattern = '%Y%m%d_%H%M%S'
+# Log of session starts and ends in the root folder.
+session_log = '_screenshot.log'
+
+[custom.image]
+format = 'png'
+scale = 1.0
+colors = 0
+suffix = ''
+jpeg_quality = 85
+png_compress_level = 6
+
+# ------------------------------------------------------------
+#  Placeholder for future processing (e.g. Tesseract OCR).
+#  Not used yet.
+# ------------------------------------------------------------
+# [ocr]
+# enabled = false

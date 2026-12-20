@@ -1,0 +1,117 @@
+# Polish texts of Screenshot Minutes. Missing keys fall back to en.toml.
+# Placeholders in braces, e.g. {count}, are filled in by the app - keep them unchanged.
+
+[capture]
+all_screens = "wszystkie ekrany"
+active_monitor = "aktywny ekran"
+active_window = "aktywne okno"
+
+[status]
+paused = "Wstrzymano"
+paused_until = "Wstrzymano do {time}"
+main_disabled = "Sesja główna wyłączona"
+active = "Aktywne: co {interval}"
+custom_count = "Sesje dodatkowe: {count}"
+
+[menu]
+resume = "Wznów"
+pause = "Wstrzymaj"
+pause_for = "Wstrzymaj na…"
+pause_15m = "15 minut"
+pause_30m = "30 minut"
+pause_1h = "1 godzinę"
+pause_2h = "2 godziny"
+new_custom = "Nowa sesja dodatkowa…"
+stop_custom = "Zatrzymaj: {scope}, co {interval} s, do {end}"
+open_main_folder = "Otwórz folder zrzutów"
+open_custom_folder = "Otwórz folder sesji dodatkowych"
+edit_config = "Edytuj konfigurację"
+reload_config = "Wczytaj konfigurację ponownie"
+quit = "Zakończ"
+
+[notify]
+custom_started = "Start sesji dodatkowej: co {interval} s przez {duration} min ({scope})"
+custom_stopped = "Sesja dodatkowa przerwana. Zapisano zrzutów: {count}"
+custom_finished = "Sesja dodatkowa zakończona. Zapisano zrzutów: {count}"
+config_reloaded = "Wczytano konfigurację. Trwające sesje dodatkowe działają dalej na starych ustawieniach."
+
+[dialog]
+title = "Nowa sesja dodatkowa"
+interval = "Odstęp między zrzutami (sekundy):"
+duration = "Czas rejestracji (minuty):"
+description = "Opis (opcjonalnie):"
+scope = "Zakres zrzutu:"
+save_to = "Zapis do: {path}"
+start = "Rozpocznij"
+cancel = "Anuluj"
+info = "Liczba zrzutów: {count}, koniec ok. {end}"
+invalid_numbers = "Podaj poprawne liczby."
+interval_too_short = "Odstęp musi wynosić co najmniej 0,5 s."
+duration_not_positive = "Czas rejestracji musi być większy od zera."
+
+[message]
+already_running = "{app} już działa – ikona jest w zasobniku systemowym."
+cannot_open = "Nie można otworzyć:\n{path}\n\n{error}"
+check_folder_opener = "Sprawdź folder_opener w config.toml."
+config_not_loaded = "Konfiguracja NIE została wczytana:\n\n{error}"
+config_error = "Błąd konfiguracji:\n\n{error}"
+quit_confirm = "Trwające sesje dodatkowe: {count}. Zakończyć mimo to?"
+log_unwritable = "Nie można zapisywać logu {path}:\n{error}"
+continue_without_log = "Aplikacja działa dalej, ale bez tego logu."
+
+[session_log]
+start = "początek - odstęp: {interval} s, liczba: {count}, czas: {duration} min, zakres: {scope}"
+stopped = "przerwano - zapisano: {count}"
+finished = "koniec - zapisano: {count}"
+
+[lock]
+screensaver = "wygaszacz ekranu"
+session_locked = "sesja zablokowana"
+logonui = "ekran logowania/blokady (logonui.exe)"
+other_desktop = "inny pulpit wejściowy (UAC/logowanie)"
+
+[config]
+syntax = "Błąd składni w {file}: {error}"
+unknown_key = "[{section}] nieznany klucz: {key}"
+not_section = "[{section}] powinno być sekcją"
+not_bool = "[{section}] {key} powinno być true/false"
+not_number = "[{section}] {key} powinno być liczbą"
+not_text = "[{section}] {key} powinno być tekstem"
+format = "[{section}] format musi być jednym z: {options}"
+scale = "[{section}] scale poza zakresem 0.05-4"
+colors = "[{section}] colors musi być 0-256"
+jpeg_quality = "[{section}] jpeg_quality musi być 1-100"
+png_compress_level = "[{section}] png_compress_level musi być 0-9"
+capture = "[{section}] capture musi być jednym z: {options}"
+interval = "[main] interval_seconds musi być >= 1"
+hq_every = "[main] hq_every musi być >= 1"
+language = "[general] language musi być puste albo jednym z: {options}"
+
+[log]
+started = "{app} {version} uruchomiony, konfiguracja: {path}, język: {language}"
+ui_error = "Błąd w interfejsie"
+menu_action_error = "Błąd akcji menu"
+pause_timed_end = "Koniec pauzy czasowej - wznowiono"
+paused_for = "Pauza na {minutes} min"
+paused = "Pauza do wznowienia"
+resumed = "Wznowiono"
+main_disabled = "Sesja główna wyłączona w konfiguracji"
+session_log_failed = "Nie udało się zapisać dziennika sesji"
+notify_failed = "Powiadomienie nieudane"
+open_folder_cmd = "Otwieram folder poleceniem: {cmd}"
+open_failed = "Nie można otworzyć {path}: {error}"
+config_not_loaded = "Konfiguracja NIE została wczytana: {error}"
+config_reloaded = "Wczytano konfigurację ponownie"
+config_error_startup = "Błąd konfiguracji przy starcie: {error}"
+unhandled = "Nieobsłużony błąd"
+unhandled_thread = "Nieobsłużony błąd w wątku {thread}"
+critical = "Krytyczny błąd aplikacji"
+session_start = "Start sesji {name} (co {interval} s, czas: {duration})"
+session_unlimited = "bez limitu"
+session_end = "Koniec sesji {name}: zapisano {count}, pominięto {skipped}, błędów {errors}"
+session_paused_lock = "{name}: wstrzymane zrzuty - {reason}"
+session_resumed_lock = "{name}: ekran odblokowany - wznawiam zrzuty"
+saved = "{name}: zapisano {path}"
+capture_error = "{name}: błąd zrzutu"
+hook_error = "Błąd w haku po zapisie"
+finished_hook_error = "Błąd w on_finished"

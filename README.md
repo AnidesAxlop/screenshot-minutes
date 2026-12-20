@@ -16,8 +16,7 @@ next to itself with default settings (screenshots go to `%USERPROFILE%\Pictures\
 
 ```
 README.md, CHANGELOG.md
-deploy.py                  build and deploy to the production folder
-deploy.toml.example        template for the local deploy.toml (deploy.toml itself is not in the repository)
+build.py                   build the EXE (only when the code has changed)
 .github\workflows\release.yml  builds the EXE and attaches it to the GitHub release when a vX.Y.Z tag is pushed
 app\
   ScreenshotMinutes.pyw    app entry point (Python)
@@ -25,7 +24,7 @@ app\
   screenshot_minutes\      code: config.py, capture.py, session.py, app.py, i18n.py
     locales\               interface texts: en.toml, pl.toml
   requirements.txt
-  build_exe.bat            build the EXE only (runs deploy.py --build-only)
+  build_exe.bat            runs build.py and waits for a key (for double-click)
   icon.ico
 ```
 
@@ -41,27 +40,17 @@ pythonw ScreenshotMinutes.pyw
 
 To start it with Windows, create a shortcut to `ScreenshotMinutes.pyw` (or the EXE) in the `shell:startup` folder.
 
-## Building and deploying the EXE
-
-Set the production folder once: copy `deploy.toml.example` to `deploy.toml` and fill in `target = '...'`
-(`deploy.toml` is local and kept out of the repository). Then:
+## Building the EXE
 
 ```powershell
-python deploy.py
+python build.py
 ```
 
-The script:
-- builds `app\dist\ScreenshotMinutes.exe` only when the code has changed (it compares a hash of the source files
-  with `app\dist\build_stamp.json`); `--force-build` forces a build, `--build-only` skips deployment,
-- copies the EXE to the production folder; if the app is running, the old EXE is renamed to `*-N.old.exe`
-  (removed on the next deployment) and the new version starts when the app is restarted,
-- copies `config.toml` only if it is missing there. An existing one is never overwritten: only new settings
-  are added to it (into the right section, with the default value, a comment and the marker
-  `# added by deploy.py`). Your lines stay unchanged. A `config.toml.bak` is made first, and if the result
-  were invalid, the original is restored,
-- logs every run to `deploy.log` in the project folder,
-- waits for Enter at the end so the output does not disappear when started by double-click (`--no-pause` turns it off),
-- deploys to a different folder once with: `python deploy.py --target "D:\Other folder"`.
+The script builds `app\dist\ScreenshotMinutes.exe` with PyInstaller, but only when the code has changed
+(it compares a hash of the source files with `app\dist\build_stamp.json`); `--force` builds anyway.
+
+Releases are built by GitHub Actions: pushing a `vX.Y.Z` tag that matches `__version__` builds the EXE
+and attaches it to a new release with generated release notes.
 
 The EXE reads `config.toml` from its own folder; if the file is missing, it creates one from the default template.
 A different file: `ScreenshotMinutes.exe --config path.toml`.

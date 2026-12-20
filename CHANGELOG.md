@@ -8,6 +8,11 @@ and the project follows [Semantic Versioning](https://semver.org/).
 ### Added
 - GitHub Actions workflow: pushing a `vX.Y.Z` tag builds the EXE and attaches it to the GitHub release.
 - README: Download section with a link to the latest release.
+- `build.py`: builds the EXE only when the code has changed (used by `build_exe.bat` and the release workflow).
+
+### Removed
+- `deploy.py` and `deploy.toml.example` are no longer in the repository: deploying to a local production
+  folder is a personal workflow, not needed by anyone who downloads the app.
 
 ## [0.5.0] - 2026-12-20
 

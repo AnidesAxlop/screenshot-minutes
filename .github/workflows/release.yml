@@ -13,7 +13,6 @@ jobs:
   build:
     runs-on: windows-latest
     env:
-      PYTHONUTF8: "1"  # deploy.py prints non-ASCII text
     steps:
       - uses: actions/checkout@v6
 
@@ -31,7 +30,7 @@ jobs:
           }
 
       - name: Build the EXE
-        run: python deploy.py --build-only --force-build --no-pause
+        run: python build.py --force
 
       - name: Publish the release
         uses: softprops/action-gh-release@v3

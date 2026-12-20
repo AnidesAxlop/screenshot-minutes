@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-# EXE build (PyInstaller) - reproducible with deploy.py
+# EXE build (PyInstaller) - reproducible with build.py
 app/build/
 app/dist/
 *.spec
@@ -24,8 +24,11 @@ app/dist/
 Thumbs.db
 desktop.ini
 
-# Local deployment settings (template: deploy.toml.example)
+# Local deployment and publishing tools
+deploy.py
 deploy.toml
+deploy.toml.example
+publish.py
 
 # Local source material
 assets/
